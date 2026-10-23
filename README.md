@@ -1,216 +1,128 @@
-INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO RIO GRANDE DO NORTE
-CAICÓ-RN, 03 DE MAIO DE 2025
-
-DOCUMENTAÇÃO DO JOGO “Exo Kitchen”
-
-COMPONENTES:
-ANNY LUYRARA MEDEIROS FREIRE
-JAYENE STEFANNY
-
-PROFESSOR:
-MAX MILLER DA SILVEIRA 
 <img width="500" height="500" alt="exokitchen-removebg-preview (1)" src="https://github.com/user-attachments/assets/12b2c714-1e89-4dc3-a8c3-546d077753c7" />
 
-Um pequeno passo para o homem, um grande passo para a exoculinária.
+INSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO RIO GRANDE DO NORTE
+Campus Caicó – RN
+DOCUMENTAÇÃO DO JOGO “EXO KITCHEN”
+Componentes:
+Anny Luyrara Medeiros Freire
+Jayene Stefanny
+Professor: Max Miller da Silveira
+“Um pequeno passo para o homem, um grande passo para a exoculinária.”
 
+1. Descrição Geral
+Exo Kitchen é um jogo de culinária com elementos de RPG, ambientado no planeta Quarlob, habitado por uma população alienígena e liderado pelo ditador General Kaublorg.
+A nação extraterrestre declarou a aniquilação total da raça humana. Para evitar que isso aconteça, os seres humanos precisam contribuir com algum tipo de serviço para os alienígenas. Nesse contexto, os astronautas Hoshigo Kaori e Carlo Araújo dos Santos foram designados para administrar uma barraca de comida alienígena, com o objetivo de salvar a humanidade da dizimação.
 
+3. Objetivo do Jogo
+O objetivo do jogo é fazer com que o jogador alimente o maior número possível de pessoas dentro do limite de cinco minutos. Para vencer, é necessário entregar os alimentos corretamente e garantir que os clientes tenham uma boa reação à comida recebida.
+Ao final da fase, o jogador enfrenta o chefe final, Kaublorg, um cliente extremamente exigente. Para vencê-lo, será necessário demonstrar rapidez, precisão e capacidade de entregar a comida correta no momento certo.
 
-
-
-
-
- Descrição Geral
-
-
-Exo Kitchen é um jogo de culinária, com elementos de RPG, ambientado no planeta de Quarlob, planeta povoado pelo povo alienígena, e liderado pelo ditador General Kaublorg. 
-A nação extraterrestre declarou a aniquilação total da raça humana, e, para que isso seja evitado, os seres humanos precisam contribuir com alguma espécie de serviço para os aliens. Dois astronautas, Hoshigo Kaori e Carlo Araújo dos Santos, foram designados ao posto de administrar uma barraca de comida alienígena, para salvar a humanidade da dizimação.
-
-
-
-
-
-
- Objetivo do Jogo
-
-O objetivo do jogo é fazer o jogador alimentar o maior número possível de pessoas dentro de um tempo limite de cinco minutos. Para vencer, o jogador precisa entregar corretamente os alimentos e garantir que os clientes tenham uma boa reação à comida recebida.
-
-Ao final da fase, o jogador enfrenta o chefe final chamado Kaublorg, um cliente extremamente exigente. Para vencê-lo, será necessário ter rapidez, precisão e entregar a comida correta no tempo certo.
-
-
-
- Personagem Principal
-
-Os personagens principais são Hoshigo e Carlo, dois astronautas trabalhando como cozinheiros, responsáveis por preparar e entregar os alimentos.
-
-Eles  podem se mover apenas para a esquerda e para a direita. Seus movimentos precisam ser rápidos para atender o maior número de clientes dentro do tempo limite.
-
+4. Personagens Principais
+Os personagens principais são Hoshigo e Carlo, dois astronautas que trabalham como cozinheiros e são responsáveis por preparar e entregar os alimentos.
+Os personagens podem se movimentar apenas para a esquerda e para a direita. Seus movimentos precisam ser rápidos para atender ao maior número possível de clientes dentro do tempo limite.
 Seus principais atributos são:
+Velocidade: determina a rapidez com que os personagens se movimentam.
+Pontuação: aumenta a cada cliente atendido corretamente.
+Tempo: os personagens precisam agir antes que o tempo acabe.
+Precisão: é essencial para entregar o pedido correto.
 
-Velocidade: determina a rapidez com que se movimentam
-
-Pontuação: aumenta a cada cliente atendido corretamente
-
-Tempo: precisam agir antes que o tempo acabe
-
-Precisão: essencial para entregar o pedido certo
-
-
- Inimigos e Obstáculos
-
-Os inimigos do jogo são alienígenas, que possuem diferentes temperamentos, o que influencia seu comportamento.
-
-Tipos de comportamento:
-
-Alguns são calmos e esperam mais tempo
-
-Outros são impacientes, exigindo rapidez
-
-Alguns podem reagir de forma negativa se receberem o pedido errado
-
-
-Além dos inimigos, o jogo também possui obstáculos no cenário, como objetos que podem atrapalhar o movimento dos personagens.
-
+5. Inimigos e Obstáculos
+Os inimigos do jogo são alienígenas com diferentes temperamentos, que influenciam diretamente seu comportamento.
+Os tipos de comportamento incluem:
+Alguns alienígenas são calmos e esperam por mais tempo.
+Outros são impacientes e exigem rapidez no atendimento.
+Alguns podem reagir negativamente caso recebam um pedido incorreto.
+Além dos inimigos, o jogo apresenta obstáculos no cenário, como objetos que podem dificultar a movimentação dos personagens.
 Ao colidir com inimigos ou obstáculos, o jogador pode:
+Perder tempo.
+Diminuir a pontuação.
+Cometer erros nas entregas.
 
-Perder tempo
+6. Sistema de Pontuação
+Em Exo Kitchen, o jogador deve atender ao maior número possível de alienígenas durante um turno de cinco minutos.
+A pontuação varia de acordo com a reação dos clientes à comida recebida:
+Incrível: o cliente amou a comida (+20 pontos).
+Bom: o cliente gostou da comida (+15 pontos).
+Mediano: o cliente não gostou nem desgostou da comida (+5 pontos).
+Ruim: o cliente não gostou da comida (-10 pontos).
+Péssimo: o cliente detestou a comida (0 pontos).
 
-Diminuir a pontuação
+5.1. Bônus de Pontuação
+O jogador pode ganhar pontos adicionais nas seguintes situações:
+Entrega rápida (+5 pontos): entregar o prato em menos de 30 segundos.
+Pedido perfeito (+5 pontos): entregar o pedido completamente correto.
+Entrega rápida e pedido perfeito (+10 pontos): entregar o pedido corretamente em menos de 30 segundos.
 
-Errar entregas
+5.2. Penalidades na Pontuação
+A pontuação também pode ser reduzida nas seguintes situações:
+Entrega lenta (-5 pontos): o jogador demora mais de 30 segundos para preparar o prato e, dependendo da paciência do alienígena, pode perder o pedido.
+Pedido errado (-5 pontos): o jogador entrega o pedido ao cliente errado ou prepara o pedido incorretamente.
+Pedido errado e entrega lenta (-10 pontos): o jogador demora para entregar o pedido e também o entrega incorretamente.
 
-
-Outro obstáculo que o jogador deverá enfrentar é as falhas de tradução do TUNI, pois nem todas as palavras do dialeto alienígena estão catalogadas em sua memória. 
-
- Cenário 
-
-
-Exo Kitchen se passa em Ferlon, cidade mais influente e desenvolvida de Quarlob. Temos três ambientes explorados no jogo, sendo eles:
-
-O apartamento de Hoshigo em Quarlob;
-<img width="1000" height="617" alt="1000305407" src="https://github.com/user-attachments/assets/c65e3885-0008-46ae-a594-e4750f112c98" />
-
-O caminho até a lanchonete;
-<img width="1000" height="617" alt="1000305059" src="https://github.com/user-attachments/assets/668aa857-b4fc-4325-b531-289ef7253a29" />
-
-
-A lanchonete (onde começa o expediente automaticamente assim que você entrar).
-<img width="1000" height="617" alt="1000305408" src="https://github.com/user-attachments/assets/30f271e2-431b-4903-8a38-3ebaf86a9f36" />
-
-
-
-Na lanchonete, temos o Tradutor Universal (TUNI), responsável por interpretar a língua alienígena. Quando o pedido é feito, uma hud se abre ao lado, para o jogador poder preparar oprato, tendo três estágios:
-Escolha dos ingredientes;
-Preparo;
-Montagem;
-
-<img width="1000" height="617" alt="1000305417" src="https://github.com/user-attachments/assets/7b6a0620-32dd-47cc-9c03-d6574bc7024d" />
-
-6. Sistema de Pontuação 
-
-Em Exo Kitchen, é necessário atender o máximo de aliens em um turno de 5 minutos. 
-
-
-Incrível: O cliente amou sua comida (20 pontos)
-Bom: O cliente gostou (15 pontos
-Mediano: O cliente nem gostou, nem odiou (10 pontos)
-Ruim: O cliente não gostou (5 pontos)
-Péssimo: O cliente detestou sua comida (0 pontos)
-
-          6.1. Bônus de pontos 
-
-Existem maneiras do jogador ganhar pontos bônus, sendo elas:
-
-Entrega rápida (+5 pontos): Entregar o prato em menos de 30 segundos;
-
-Pedido perfeito (+5 pontos): O pedido vir todo correto;
-
-Entrega rápida e Pedido perfeito (+10 pontos):
-Entregar o pedido corretamente em menos de 30 segundos.
-
-           6.2. Ônus de pontos 
-Assim como o jogador pode ganhar pontos bônus, a pontuação pode ser descontada se alguma destas coisas acontecer:
-
-
-Entrega lenta (-5 pontos): O jogador demorou mais de 30 segundos para preparar o prato, e dependendo da paciência do alien, ele perde seu pedido.
-
-Pedido errado (-5 pontos): O jogador entrega o pedido para o cliente errado, ou faz o pedido de maneira incorreta.
-
-Pedido errado e Entrega lenta (-10 pontos): O jogador demora para entregar, e entrega o pedido de maneira incorreta.
-
-
-
-7. Sistema de vida
-
-O jogador possui três chances de errar um pedido ou perder um cliente, se estas três chances se esgotarem, o jogador perde.
+7. Sistema de Vidas
+O jogador possui três chances de errar um pedido ou perder um cliente. Caso essas três chances sejam esgotadas, o jogador perde a partida.
 
 8. Controles
-
-Serão utilizadas as teclas WASD e as setas do teclado, como também o mouse, quando necessário. Na parte de culinária, poderá haver Quick Time Events, ou seja, o jogo pedirá para você pressionar uma tecla em um determinado momento.
+Serão utilizadas as teclas WASD, as setas do teclado e o mouse, quando necessário.
+Durante a parte de culinária, poderão ser utilizados Quick Time Events (QTEs), nos quais o jogo solicitará que o jogador pressione uma tecla em um determinado momento.
 
 9. Fluxo do Jogo
+O jogo começa no apartamento de Hoshigo, onde o jogador poderá explorar o ambiente caso deseje. Em seguida, o jogador segue para o restaurante.
+Durante a partida, os alienígenas aparecem solicitando determinados pratos. O objetivo é manter a qualidade da comida e atender ao maior número possível de clientes durante o intervalo de cinco minutos.
+Caso o jogador tenha um, dois ou nenhum pedido errado, ele vence. Entretanto, se a quantidade de pedidos errados chegar a três, o jogador perde.
 
-O jogo se inicia no apartamento de Hoshigo, lugar onde o jogador poderá explorar se sentir vontade. Em seguida, seguimos para o restaurante.
-
-Durante a partida, aliens aparecem pedindo determinados pratos de comida, o importante é manter a qualidade da comida e atender o máximo de aliens possível num intervalo de 5 minutos.
-
-Caso o jogador tenha um, dois, ou nenhum pedido errado, ele ganha. Caso a quantidade de pedidos errados chegue a três, o jogador perde.
-
- 10. Regras do jogo
-
-O jogador, em áreas que não são a lanchonete, apenas se locomove para a esquerda e para a direita. 
-
-Ao entrar em contato com uma parede, haverá colisão.
-
+10. Regras do Jogo
+Nas áreas que não são a lanchonete, o jogador pode se movimentar apenas para a esquerda e para a direita.
+Ao entrar em contato com uma parede, ocorre uma colisão.
 O mapa é limitado aos ambientes explorados do jogo.
 
- 11. Estrutura do Projeto 
-
-O jogo terá uma pasta principal, dividida em subpastas, como no esquema abaixo:
-
+11. Estrutura do Projeto
+O jogo possui uma pasta principal dividida em subpastas, conforme a estrutura apresentada abaixo:
 exo_kitchen/
 │
-├── assets/ (Arquivos externos)
-│   ├── sprites/  (Imagens e Spritesheets)
-│   ├── sounds/ (Efeitos Sonoros)
-│   ├── music/ (Trilha Sonora)
-│  
+├── assets/
+│   ├── sprites/
+│   ├── sounds/
+│   └── music/
 │
-├── src/ (Código Fonte)
-│   ├── __init__.py (Torna a Pasta um pacote Python)
-│   ├── config.py  (Constantes do jogo, como cor e FPS)
-│   ├── main.py (Loop Principal)
-│   ├── game_state.py (telas do jogo, como menu e tela de game over)
+├── src/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── main.py
+│   ├── game_state.py
 │   │
-│   └── entidades/  (objetos do jogo)
+│   └── entidades/
 │       ├── __init__.py
-│       ├── player.py  (jogador)
-│       ├── inimigo.py (inimigos)
-│       └── spritesheet.py (recorte de imagens)
+│       ├── player.py
+│       ├── inimigo.py
+│       └── spritesheet.py
 │
-├── requirements.txt   
+├── requirements.txt
 └── README.md
 
 
-Anny Luyrara: Trilha sonora, código e assets.
+10.1. Divisão de Responsabilidades
+Anny Luyrara Medeiros Freire: trilha sonora, código e assets.
+Jayene Stefanny Souza da silva: trilha sonora, código e assets.
 
-Jayene: Trilha sonora, código e assets.
+11. Funcionalidades Mínimas
+Na primeira versão de Exo Kitchen, deverá funcionar a parte da gameplay focada na culinária, com HUDs e controles ajustados.
 
-
- 12. Funcionalidades Mínimas
-
-Na primeira versão de Exo Kitchen, deve funcionar:
-Parte da gameplay focada na culinária, com huds e controles ajustados.
-
-12.1. Requisitos Mínimos
-
-Processador Intel Core i3;
-4 GB de memória RAM;
-Placa de vídeo Intel HD Graphics 520;
-Sistema operacional de 64 bits, baseado em x64.
-
- 13. Melhorias futuras
-    Expansão do mapa;
-Expansão da história do jogo;
-Dublagem;
+12. Melhorias Futuras
+As melhorias previstas para o jogo incluem:
+Expansão do mapa.
+Expansão da história do jogo.
+Dublagem.
 Cutscenes animadas.
+
+13. Alterações Realizadas no Projeto
+Durante o desenvolvimento, diversos cenários e funcionalidades foram removidos ou modificados devido às dificuldades encontradas na implementação.
+Entre as mudanças realizadas estão a remoção do TUNI (Tradutor Universal), a retirada dos cenários do quarto de Hoshigo e do caminho até a lanchonete, além da simplificação do sistema de cardápio, tornando o jogo mais simples.
+O objetivo inicial do jogo não foi alterado e permanece o mesmo.
+
+14. Estado Atual do Desenvolvimento
+Até o momento, já foram implementadas diversas funcionalidades, incluindo as sprites de Hoshigo e a mecânica principal do jogo, que já está pronta.
+Entretanto, ainda há funcionalidades que precisam ser implementadas ou aprimoradas, como as sprites restantes, a organização dos níveis de dificuldade e o sistema de pontuação.
+Atualmente, estima-se que aproximadamente 60% do jogo esteja concluído. A equipe continuará trabalhando nas melhorias e na implementação das funcionalidades restantes.
+Também está sendo considerada a adição de músicas para tornar o jogo mais divertido.
 
