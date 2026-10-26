@@ -13,6 +13,10 @@ from hud import HUD
 
 
 
+# Personagem jogável: "carlo" (setas) ou "hoshigo" (WASD)
+PERSONAGEM = "carlo"
+
+
 def iniciar_jogo():
 
     # ==========================================
@@ -48,10 +52,10 @@ def iniciar_jogo():
     mapa = Mapa()
 
 
-    jogador = Hoshigo(
-        100,
-        250
-    )
+    if PERSONAGEM == "carlo":
+        jogador = Carlo(100, 250)
+    else:
+        jogador = Hoshigo(100, 250)
 
 
     alien = AlienCalmo(
