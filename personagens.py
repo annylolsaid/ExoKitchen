@@ -95,7 +95,20 @@ class Protagonistas:
                         nome += "_prato"
                     caminho = os.path.join(pasta, nome + ".png")
                     if os.path.exists(caminho):
-                        imagens[(dir_, andando, prato)] = pygame.image.load(caminho).convert_alpha()
+                        img = pygame.image.load(caminho)
+                        # convert_alpha só funciona com a janela já criada
+                        if pygame.display.get_surface() is not None:
+                            img = img.convert_alpha()
+                        imagens[(dir_, andando, prato)] = img
+
+        # Sem os arquivos, o jogo continua com o retângulo colorido em vez de fechar
+        if ("frente", False, False) not in imagens:
+            print(
+                f"[AVISO] Sprites de {self.nome} não encontrados em:\n  {pasta}\n"
+                f"  (esperado: {prefixo}_frente.png etc.). Usando retângulo no lugar."
+            )
+            self.sprites = None
+            return
 
         # escala única, baseada no sprite "parado de frente"
         ref = imagens[("frente", False, False)]
@@ -125,6 +138,7 @@ class Protagonistas:
         ):
             if chave in self.sprites:
                 return self.sprites[chave]
+        return self.sprites[("frente", False, False)]
 
     def desenhar(self, tela, fonte):
         # Desenha o personagem
@@ -175,8 +189,8 @@ class Carlo(Protagonistas):
                 "baixo": pygame.K_DOWN,
                 "esquerda": pygame.K_LEFT,
                 "direita": pygame.K_RIGHT,
-                "pegar": pygame.K_e,
-                "entregar": pygame.K_f
+                "pegar": pygame.K_k,
+                "entregar": pygame.K_l
             }
         )
         # Mesma escala da Hoshigo (100/473) para os dois terem o mesmo tamanho de corpo;
