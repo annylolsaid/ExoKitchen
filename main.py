@@ -12,34 +12,202 @@ from cozinha import Cozinha
 from hud import HUD
 
 
+# ==========================================
+# CONFIGURAÇÕES GERAIS
+# ==========================================
 
-def iniciar_jogo():
+LARGURA = 800
+ALTURA = 500
 
-    # ==========================================
-    # INICIALIZAÇÃO
-    # ==========================================
+FPS = 60
 
-    pygame.init()
+BASE_PATH = os.path.dirname(
+    os.path.abspath(__file__)
+)
+
+# Imagens da tela inicial
+PASTA_MENU = os.path.join(
+    BASE_PATH,
+    "Tela_Inicial"
+)
 
 
-    LARGURA = 800
-    ALTURA = 500
+
+# ==========================================
+# TELA INICIAL
+# ==========================================
+
+class Fundo:
+    """Fundo da tela inicial, rolando para a esquerda em loop."""
+
+    def __init__(self, bg_path):
+
+        self.bg = pygame.image.load(
+            bg_path
+        ).convert_alpha()
+
+        self.img_x = self.bg.get_width()
+
+        self.tiles = math.ceil(
+            LARGURA / self.img_x
+        ) + 1
+
+        self.scroll = 0
 
 
-    TELA = pygame.display.set_mode(
-        (LARGURA, ALTURA)
+    def atualizar(self):
+
+        self.scroll -= 0.5
+
+        if self.scroll <= -self.img_x:
+
+            self.scroll = 0
+
+
+    def desenhar(self, superficie):
+
+        for i in range(self.tiles):
+
+            superficie.blit(
+                self.bg,
+                (
+                    i * self.img_x + self.scroll,
+                    0
+                )
+            )
+
+
+
+class Botao:
+    """Botão da tela inicial feito a partir de um sprite."""
+
+    def __init__(self, x, y, largura, altura, sprite_path):
+
+        self.rect = pygame.Rect(
+            x,
+            y,
+            largura,
+            altura
+        )
+
+        self.sprite = pygame.image.load(
+            sprite_path
+        ).convert_alpha()
+
+        self.sprite = pygame.transform.scale(
+            self.sprite,
+            (largura, altura)
+        )
+
+
+    def desenhar(self, superficie):
+
+        superficie.blit(
+            self.sprite,
+            self.rect
+        )
+
+
+    def clicado(self, pos):
+
+        return self.rect.collidepoint(
+            pos
+        )
+
+
+
+def tela_inicial(TELA, clock):
+    """
+    Mostra o menu inicial.
+
+    Retorna True se o jogador clicou em "Jogar"
+    e False se clicou em "Sair" ou fechou a janela.
+    """
+
+    titulo_img = pygame.image.load(
+        os.path.join(PASTA_MENU, "titulo.png")
+    ).convert_alpha()
+
+    titulo_img = pygame.transform.scale(
+        titulo_img,
+        (540, 455)
     )
 
-    pygame.display.set_caption(
-        "Exo Kitchen"
+    titulo_rect = titulo_img.get_rect(
+        center=(LARGURA // 2, 180)
     )
 
 
-    clock = pygame.time.Clock()
+    fundo = Fundo(
+        os.path.join(PASTA_MENU, "background.png")
+    )
 
-    FPS = 60
+    botao_jogar = Botao(
+        300, 250, 200, 75,
+        os.path.join(PASTA_MENU, "botão_jogar.png")
+    )
+
+    botao_creditos = Botao(
+        300, 335, 200, 75,
+        os.path.join(PASTA_MENU, "botão_créditos.png")
+    )
+
+    botao_sair = Botao(
+        300, 420, 200, 75,
+        os.path.join(PASTA_MENU, "botão_sair.png")
+    )
 
 
+    while True:
+
+        clock.tick(FPS)
+
+
+        for event in pygame.event.get():
+
+            if event.type == pygame.QUIT:
+
+                return False
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+
+                if botao_jogar.clicado(event.pos):
+
+                    return True
+
+                elif botao_creditos.clicado(event.pos):
+
+                    print("Desenvolvido pela ExoTeam")
+
+                elif botao_sair.clicado(event.pos):
+
+                    return False
+
+
+        fundo.atualizar()
+
+        fundo.desenhar(TELA)
+
+        TELA.blit(
+            titulo_img,
+            titulo_rect
+        )
+
+        botao_jogar.desenhar(TELA)
+
+        botao_creditos.desenhar(TELA)
+
+        botao_sair.desenhar(TELA)
+
+        pygame.display.update()
+
+
+
+# ==========================================
+# JOGO
+# ==========================================
+
+def iniciar_jogo(TELA, clock):
 
     # ==========================================
     # OBJETOS
@@ -327,14 +495,43 @@ def iniciar_jogo():
 
         pygame.display.flip()
 
+
+
+
+
+
+
+# ==========================================
+# PROGRAMA PRINCIPAL
+# ==========================================
+
+def main():
+
+    pygame.init()
+
+    TELA = pygame.display.set_mode(
+        (LARGURA, ALTURA)
+    )
+
+    pygame.display.set_caption(
+        "Exo Kitchen"
+    )
+
+    clock = pygame.time.Clock()
+
+
+    # Menu primeiro; o jogo só começa se clicar em "Jogar"
+    if tela_inicial(TELA, clock):
+
+        iniciar_jogo(TELA, clock)
+
+
     pygame.quit()
 
-
-
-
+    sys.exit()
 
 
 
 if __name__ == "__main__":
 
-    iniciar_jogo()
+    main()
