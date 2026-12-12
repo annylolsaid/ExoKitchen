@@ -28,8 +28,9 @@ class Protagonistas:
         self.vidas = 3
         self.pontos = 0
 
-        # Sprites
+        # Sprites (só são usados se a subclasse definir uma pasta)
         self.sprites = None
+        self.altura_sprite = self.altura
         self.direcao = "frente"
         self.andando = False
         self.com_prato = False
@@ -51,7 +52,7 @@ class Protagonistas:
 
         self.colisao()
 
-
+        # Direção do sprite (horizontal tem prioridade na diagonal)
         if teclas[self.controles["esquerda"]] != teclas[self.controles["direita"]]:
             self.direcao = "esquerda" if teclas[self.controles["esquerda"]] else "direita"
         elif teclas[self.controles["cima"]] != teclas[self.controles["baixo"]]:
@@ -76,10 +77,11 @@ class Protagonistas:
         if self.vidas > 0:
             self.vidas -= 1
 
-    ALTURA_SPRITE = 100 
+    ALTURA_SPRITE = 100 # altura (px) do personagem na tela
 
-    def carregar_sprites(self, pasta, prefixo):
-
+    def carregar_sprites(self, pasta, prefixo, escala=None):
+        """Carrega os PNGs de `pasta` (ex.: hoshigo_frente_andando_prato.png).
+        Todos usam a MESMA escala, para o personagem não mudar de tamanho."""
         base = os.path.dirname(os.path.abspath(__file__))
         pasta = os.path.join(base, pasta)
         imagens = {}
@@ -93,15 +95,30 @@ class Protagonistas:
                         nome += "_prato"
                     caminho = os.path.join(pasta, nome + ".png")
                     if os.path.exists(caminho):
-                        imagens[(dir_, andando, prato)] = pygame.image.load(caminho).convert_alpha()
+                        img = pygame.image.load(caminho)
+                        # convert_alpha só funciona com a janela já criada
+                        if pygame.display.get_surface() is not None:
+                            img = img.convert_alpha()
+                        imagens[(dir_, andando, prato)] = img
 
+        # Sem os arquivos, o jogo continua com o retângulo colorido em vez de fechar
+        if ("frente", False, False) not in imagens:
+            print(
+                f"[AVISO] Sprites de {self.nome} não encontrados em:\n  {pasta}\n"
+                f"  (esperado: {prefixo}_frente.png etc.). Usando retângulo no lugar."
+            )
+            self.sprites = None
+            return
 
+        # escala única, baseada no sprite "parado de frente"
         ref = imagens[("frente", False, False)]
-        escala = self.ALTURA_SPRITE / ref.get_height()
+        if escala is None:
+            escala = self.ALTURA_SPRITE / ref.get_height()
         self.sprites = {}
         for chave, img in imagens.items():
             tam = (round(img.get_width() * escala), round(img.get_height() * escala))
             self.sprites[chave] = pygame.transform.smoothscale(img, tam)
+        self.altura_sprite = max(s.get_height() for s in self.sprites.values())
 
     def sprite_atual(self):
         andando = self.andando
@@ -121,12 +138,13 @@ class Protagonistas:
         ):
             if chave in self.sprites:
                 return self.sprites[chave]
+        return self.sprites[("frente", False, False)]
 
     def desenhar(self, tela, fonte):
         # Desenha o personagem
         if self.sprites:
             img = self.sprite_atual()
-
+            # pés do sprite alinhados à base do retângulo de colisão
             tela.blit(img, img.get_rect(midbottom=self.rect.midbottom))
         else:
             pygame.draw.rect(tela, self.cor, self.rect, border_radius=8)
@@ -134,7 +152,7 @@ class Protagonistas:
         # Desenha o nome em cima
         texto = fonte.render(self.nome, True, (255, 255, 255))
         pos_x = self.rect.x + (self.largura // 2) - (texto.get_width() // 2)
-        pos_y = self.rect.bottom - (self.ALTURA_SPRITE if self.sprites else self.altura) - 20
+        pos_y = self.rect.bottom - (self.altura_sprite if self.sprites else self.altura) - 20
         tela.blit(texto, (pos_x, pos_y))
 
 
@@ -171,7 +189,10 @@ class Carlo(Protagonistas):
                 "baixo": pygame.K_DOWN,
                 "esquerda": pygame.K_LEFT,
                 "direita": pygame.K_RIGHT,
-                "pegar": pygame.K_k,     
-                "entregar": pygame.K_l   
+                "pegar": pygame.K_k,
+                "entregar": pygame.K_l
             }
         )
+        # Mesma escala da Hoshigo (100/473) para os dois terem o mesmo tamanho de corpo;
+        # o cabelo volumoso do Carlo faz o sprite dele ficar um pouco mais alto.
+        self.carregar_sprites(os.path.join("Sprites", "carlo"), "carlo", escala=100 / 473)

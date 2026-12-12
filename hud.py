@@ -16,6 +16,11 @@ class HUD:
             bold=True
         )
 
+        self.fonte_pequena = pygame.font.SysFont(
+            "Arial",
+            16
+        )
+
         self.BRANCO = (255, 255, 255)
         self.PRETO = (0, 0, 0)
         self.CINZA = (40, 40, 40)
@@ -32,13 +37,13 @@ class HUD:
     def desenhar(
         self,
         tela,
-        jogador,
+        jogadores,
         alien,
-        pedidos,  # Alterado para aceitar a lista de pedidos
+        pedidos,  # aceita um pedido ou uma lista de pedidos
         tempo,
-        cozinha
+        cozinhas
     ):
-
+        """jogadores e cozinhas são listas paralelas (um prato por jogador)."""
 
         # ==================================================
         # PAINEL SUPERIOR
@@ -51,39 +56,22 @@ class HUD:
         )
 
 
-
         # ==================================================
-        # VIDAS
-        # ==================================================
-
-        vidas = self.fonte.render(
-            f"❤️ Vidas: {jogador.vidas}",
-            True,
-            self.BRANCO
-        )
-
-        tela.blit(
-            vidas,
-            (15, 10)
-        )
-
-
-
-        # ==================================================
-        # PONTOS
+        # VIDAS E PONTOS (uma linha por jogador)
         # ==================================================
 
-        pontos = self.fonte.render(
-            f"⭐ Pontos: {jogador.pontos}",
-            True,
-            self.BRANCO
-        )
+        for i, jogador in enumerate(jogadores):
 
-        tela.blit(
-            pontos,
-            (15, 40)
-        )
+            linha = self.fonte.render(
+                f"{jogador.nome}: ❤️ {jogador.vidas}  ⭐ {jogador.pontos}",
+                True,
+                self.BRANCO
+            )
 
+            tela.blit(
+                linha,
+                (15, 15 + i * 35)
+            )
 
 
         # ==================================================
@@ -100,7 +88,6 @@ class HUD:
             txt_tempo,
             (260, 10)
         )
-
 
 
         # ==================================================
@@ -121,19 +108,16 @@ class HUD:
             )
 
 
-
         # ==================================================
         # PEDIDOS (SUPORTA MÚLTIPLOS PEDIDOS)
         # ==================================================
 
-        # Caixinha cinza para abrigar os pedidos
         pygame.draw.rect(
             tela,
             (60, 60, 60),
             (450, 10, 335, 75)
         )
 
-        # Garante tratamento correto se for lista ou pedido único
         lista_pedidos = pedidos if isinstance(pedidos, list) else [pedidos]
 
         y_pos = 15
@@ -159,111 +143,74 @@ class HUD:
                 y_pos += 30
 
 
+        # ==================================================
+        # PRATO DE CADA JOGADOR
+        # ==================================================
 
-        # ==================================================
-        # PRATO DO JOGADOR
-        # ==================================================
+        if len(jogadores) == 1:
+            posicoes = [(520, 270)]
+        else:
+            posicoes = [(520, 130), (660, 130)]
+
+        for jogador, cozinha, (x, largura) in zip(jogadores, cozinhas, posicoes):
+
+            self._desenhar_prato(
+                tela,
+                x,
+                largura,
+                jogador.nome,
+                cozinha.mostrar_prato()
+            )
+
+
+    # ======================================================
+    # PAINEL DO PRATO
+    # ======================================================
+
+    def _desenhar_prato(self, tela, x, largura, nome, ingredientes):
 
         pygame.draw.rect(
             tela,
             (25, 25, 25),
-            (520, 410, 270, 80)
+            (x, 410, largura, 80)
         )
 
-
-
-        titulo_prato = self.fonte.render(
-            "Prato:",
+        titulo = self.fonte_pequena.render(
+            f"{nome}:",
             True,
             self.AZUL
         )
 
+        tela.blit(titulo, (x + 8, 414))
 
-        tela.blit(
-            titulo_prato,
-            (530, 418)
-        )
+        if len(ingredientes) == 0:
 
+            linhas = ["(vazio)"]
 
+        else:
 
-        ingredientes_jogador = cozinha.mostrar_prato()
+            # quebra a lista de ingredientes em linhas que cabem no painel
+            linhas = []
+            atual = ""
 
+            for ing in ingredientes:
 
+                tentativa = ing if atual == "" else atual + ", " + ing
 
-        if len(ingredientes_jogador) == 0:
+                if self.fonte_pequena.size(tentativa)[0] <= largura - 16:
+                    atual = tentativa
+                else:
+                    linhas.append(atual)
+                    atual = ing
 
+            linhas.append(atual)
 
-            vazio = self.fonte.render(
-                "(vazio)",
+        for n, linha in enumerate(linhas[:3]):
+
+            texto = self.fonte_pequena.render(
+                linha,
                 True,
                 self.BRANCO
             )
 
-
-            tela.blit(
-                vazio,
-                (600, 418)
-            )
-
-
-
-        else:
-
-
-            texto = ", ".join(
-                ingredientes_jogador
-            )
-
-
-
-            if len(texto) > 18:
-
-
-                primeira_linha = texto[:18]
-
-                segunda_linha = texto[18:]
-
-
-
-                linha1 = self.fonte.render(
-                    primeira_linha,
-                    True,
-                    self.BRANCO
-                )
-
-
-                linha2 = self.fonte.render(
-                    segunda_linha,
-                    True,
-                    self.BRANCO
-                )
-
-
-
-                tela.blit(
-                    linha1,
-                    (600, 418)
-                )
-
-
-                tela.blit(
-                    linha2,
-                    (600, 440)
-                )
-
-
-
-            else:
-
-
-                prato = self.fonte.render(
-                    texto,
-                    True,
-                    self.BRANCO
-                )
-
-
-                tela.blit(
-                    prato,
-                    (600, 418)
-                )
+            tela.blit(texto, (x + 8, 436 + n * 17))
