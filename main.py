@@ -10,36 +10,197 @@ from inimigos import AlienCalmo
 from pedidos import Pedido
 from cozinha import Cozinha
 from hud import HUD
+from tela_final import tela_game_over
+
+# ==========================================
+# CONFIGURAÇÕES GERAIS
+# ==========================================
+
+LARGURA = 800
+ALTURA = 500
+
+FPS = 60
+
+BASE_PATH = os.path.dirname(
+    os.path.abspath(__file__)
+)
+
+# Imagens da tela inicial
+PASTA_MENU = os.path.join(
+    BASE_PATH,
+    "Tela_Inicial"
+)
 
 
 
-def iniciar_jogo():
+# ==========================================
+# TELA INICIAL
+# ==========================================
 
-    # ==========================================
-    # INICIALIZAÇÃO
-    # ==========================================
-
-    pygame.init()
+class Fundo:
 
 
-    LARGURA = 800
-    ALTURA = 500
+    def __init__(self, bg_path):
+
+        self.bg = pygame.image.load(
+            bg_path
+        ).convert_alpha()
+
+        self.img_x = self.bg.get_width()
+
+        self.tiles = math.ceil(
+            LARGURA / self.img_x
+        ) + 1
+
+        self.scroll = 0
 
 
-    TELA = pygame.display.set_mode(
-        (LARGURA, ALTURA)
+    def atualizar(self):
+
+        self.scroll -= 0.5
+
+        if self.scroll <= -self.img_x:
+
+            self.scroll = 0
+
+
+    def desenhar(self, superficie):
+
+        for i in range(self.tiles):
+
+            superficie.blit(
+                self.bg,
+                (
+                    i * self.img_x + self.scroll,
+                    0
+                )
+            )
+
+
+
+class Botao:
+
+    def __init__(self, x, y, largura, altura, sprite_path):
+
+        self.rect = pygame.Rect(
+            x,
+            y,
+            largura,
+            altura
+        )
+
+        self.sprite = pygame.image.load(
+            sprite_path
+        ).convert_alpha()
+
+        self.sprite = pygame.transform.scale(
+            self.sprite,
+            (largura, altura)
+        )
+
+
+    def desenhar(self, superficie):
+
+        superficie.blit(
+            self.sprite,
+            self.rect
+        )
+
+
+    def clicado(self, pos):
+
+        return self.rect.collidepoint(
+            pos
+        )
+
+
+
+def tela_inicial(TELA, clock):
+
+    titulo_img = pygame.image.load(
+        os.path.join(PASTA_MENU, "titulo.png")
+    ).convert_alpha()
+
+    titulo_img = pygame.transform.scale(
+        titulo_img,
+        (540, 455)
     )
 
-    pygame.display.set_caption(
-        "Exo Kitchen"
+    titulo_rect = titulo_img.get_rect(
+        center=(LARGURA // 2, 180)
     )
 
 
-    clock = pygame.time.Clock()
+    fundo = Fundo(
+        os.path.join(PASTA_MENU, "background.png")
+    )
 
-    FPS = 60
+    botao_jogar = Botao(
+        300, 250, 200, 75,
+        os.path.join(PASTA_MENU, "botão_jogar.png")
+    )
+
+    botao_creditos = Botao(
+        300, 335, 200, 75,
+        os.path.join(PASTA_MENU, "botão_créditos.png")
+    )
+
+    botao_sair = Botao(
+        300, 420, 200, 75,
+        os.path.join(PASTA_MENU, "botão_sair.png")
+    )
 
 
+    while True:
+
+        clock.tick(FPS)
+
+
+        for event in pygame.event.get():
+
+            if event.type == pygame.QUIT:
+
+                return False
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+
+                if botao_jogar.clicado(event.pos):
+
+                    return True
+
+                elif botao_creditos.clicado(event.pos):
+
+                    print("Desenvolvido pela ExoTeam")
+
+                elif botao_sair.clicado(event.pos):
+
+                    return False
+
+
+        fundo.atualizar()
+
+        fundo.desenhar(TELA)
+
+        TELA.blit(
+            titulo_img,
+            titulo_rect
+        )
+
+        botao_jogar.desenhar(TELA)
+
+        botao_creditos.desenhar(TELA)
+
+        botao_sair.desenhar(TELA)
+
+        pygame.display.update()
+
+
+
+# ==========================================
+# JOGO
+# ==========================================
+
+def iniciar_jogo(TELA, clock):
 
     # ==========================================
     # OBJETOS
@@ -47,11 +208,10 @@ def iniciar_jogo():
 
     mapa = Mapa()
 
+    hoshigo = Hoshigo(100, 250)
+    carlo = Carlo(180, 250)
 
-    jogador = Hoshigo(
-        100,
-        250
-    )
+    jogadores = [hoshigo, carlo]
 
 
     alien = AlienCalmo(
@@ -65,9 +225,11 @@ def iniciar_jogo():
 
     pedido.gerar_pedido()
 
+    cozinhas = {
+        hoshigo: Cozinha(),
+        carlo: Cozinha()
+    }
 
-
-    cozinha = Cozinha()
     hud = HUD()
 
 
@@ -81,15 +243,7 @@ def iniciar_jogo():
     )
 
 
-    mensagem = ""
-
-
-
-    # Controle de teclas
-
-    e_pressionado = False
-
-    f_pressionado = False
+    mensagens = []
 
 
 
@@ -111,6 +265,10 @@ def iniciar_jogo():
         # EVENTOS
         # ======================================
 
+        pegou = set()
+
+        entregou = set()
+
         for event in pygame.event.get():
 
 
@@ -118,7 +276,15 @@ def iniciar_jogo():
 
                 rodando = False
 
-        teclas = pygame.key.get_pressed()
+            if event.type == pygame.KEYDOWN:
+
+                for jogador in jogadores:
+
+                    if event.key == jogador.controles["pegar"]:
+                        pegou.add(jogador)
+
+                    if event.key == jogador.controles["entregar"]:
+                        entregou.add(jogador)
 
 
 
@@ -126,15 +292,15 @@ def iniciar_jogo():
         # JOGADOR
         # ======================================
 
-        jogador.mover()
+        for jogador in jogadores:
 
-        # Sprite com prato enquanto houver ingrediente no prato
-        jogador.com_prato = len(cozinha.mostrar_prato()) > 0
+            jogador.mover()
 
+            mapa.colisao(
+                jogador
+            )
 
-        mapa.colisao(
-            jogador
-        )
+            jogador.com_prato = len(cozinhas[jogador].mostrar_prato()) > 0
 
 
 
@@ -156,26 +322,13 @@ def iniciar_jogo():
         if tempo < 0:
             tempo = 0
 
-        mensagem = ""
+        mensagens = []
 
 
 
         # ======================================
         # PEGAR INGREDIENTES
         # ======================================
-
-
-        pegar = False
-
-
-        if teclas[pygame.K_e] and not e_pressionado:
-
-            pegar = True
-
-
-        e_pressionado = teclas[pygame.K_e]
-
-
 
         ingredientes = [
 
@@ -192,25 +345,27 @@ def iniciar_jogo():
         ]
 
 
+        for jogador in jogadores:
 
-        for nome, objeto in ingredientes:
+            tecla_pegar = pygame.key.name(
+                jogador.controles["pegar"]
+            ).upper()
 
+            for nome, objeto in ingredientes:
 
-            if jogador.rect.colliderect(
-                objeto
-            ):
+                if jogador.rect.colliderect(
+                    objeto
+                ):
 
-
-                mensagem = (
-                    f"Pressione E para pegar {nome}"
-                )
-
-
-                if pegar:
-
-                    cozinha.adicionar_ingrediente(
-                        nome
+                    mensagens.append(
+                        f"{jogador.nome}: {tecla_pegar} para pegar {nome}"
                     )
+
+                    if jogador in pegou:
+
+                        cozinhas[jogador].adicionar_ingrediente(
+                            nome
+                        )
 
 
 
@@ -218,68 +373,47 @@ def iniciar_jogo():
         # ENTREGAR PEDIDO
         # ======================================
 
+        for jogador in jogadores:
 
-        entregar = False
+            if jogador.rect.colliderect(
+                alien.rect
+            ):
 
+                tecla_entregar = pygame.key.name(
+                    jogador.controles["entregar"]
+                ).upper()
 
-        if teclas[pygame.K_f] and not f_pressionado:
+                mensagens.append(
+                    f"{jogador.nome}: {tecla_entregar} para entregar"
+                )
 
-            entregar = True
+                if jogador in entregou:
 
+                    prato = cozinhas[jogador].entregar()
 
-        f_pressionado = teclas[pygame.K_f]
+                    if pedido.verificar(
+                        prato
+                    ):
 
+                        jogador.adicionar_pontos(
+                            20
+                        )
 
+                        alien.reagir()
 
-        if jogador.rect.colliderect(
-            alien.rect
-        ):
+                        print(
+                            f"Pedido correto! ({jogador.nome})"
+                        )
 
+                    else:
 
-            mensagem = (
-                "Pressione F para entregar"
-            )
+                        jogador.perder_vida()
 
+                        print(
+                            f"Pedido errado! ({jogador.nome})"
+                        )
 
-
-            if entregar:
-
-
-                prato = cozinha.entregar()
-
-
-
-                if pedido.verificar(
-                    prato
-                ):
-
-
-                    jogador.adicionar_pontos(
-                        20
-                    )
-
-
-                    alien.reagir()
-
-
-                    print(
-                        "Pedido correto!"
-                    )
-
-
-                else:
-
-
-                    jogador.perder_vida()
-
-
-                    print(
-                        "Pedido errado!"
-                    )
-
-
-
-                pedido.novo_pedido()
+                    pedido.novo_pedido()
 
 
 
@@ -297,37 +431,40 @@ def iniciar_jogo():
         )
 
 
-        jogador.desenhar(
-            TELA,
-            fonte
-        )
+        for jogador in sorted(
+            jogadores,
+            key=lambda j: j.rect.bottom
+        ):
 
+            jogador.desenhar(
+                TELA,
+                fonte
+            )
 
 
         hud.desenhar(
             TELA,
-            jogador,
+            jogadores,
             alien,
             pedido,
             tempo,
-            cozinha
+            [cozinhas[j] for j in jogadores]
         )
 
 
-
         # ======================================
-        # MENSAGEM
+        # MENSAGENS (uma caixa por mensagem)
         # ======================================
 
-        if mensagem != "":
+        for i, mensagem in enumerate(mensagens[:2]):
 
+            y_caixa = 455 - i * 34
 
             pygame.draw.rect(
                 TELA,
                 (0,0,0),
-                (200,455,400,30)
+                (200,y_caixa,310,30)
             )
-
 
             texto = fonte.render(
                 mensagem,
@@ -335,24 +472,73 @@ def iniciar_jogo():
                 (255,255,255)
             )
 
-
             TELA.blit(
                 texto,
-                (215,460)
+                (215,y_caixa + 5)
             )
-
 
 
         pygame.display.flip()
 
+
+        # ======================================
+        # FIM DE JOGO (tempo esgotado)
+        # ======================================
+
+        if tempo <= 0:
+
+            return jogadores, TELA.copy()
+
+    return None
+
+
+
+
+
+
+
+# ==========================================
+# PROGRAMA PRINCIPAL
+# ==========================================
+
+def main():
+
+    pygame.init()
+
+    TELA = pygame.display.set_mode(
+        (LARGURA, ALTURA)
+    )
+
+    pygame.display.set_caption(
+        "Exo Kitchen"
+    )
+
+    clock = pygame.time.Clock()
+
+    if tela_inicial(TELA, clock):
+
+        while True:
+
+            resultado = iniciar_jogo(TELA, clock)
+
+            # None = fechou a janela durante a partida
+            if resultado is None:
+                break
+
+            jogadores, ultima_cena = resultado
+
+            acao = tela_game_over(TELA, clock, jogadores, ultima_cena)
+
+            if acao != "jogar":
+                break
+
+
     pygame.quit()
 
-
-
-
+    sys.exit()
 
 
 
 if __name__ == "__main__":
 
-    iniciar_jogo()
+    main()
