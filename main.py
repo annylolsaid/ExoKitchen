@@ -11,6 +11,7 @@ from pedidos import Pedido
 from cozinha import Cozinha
 from hud import HUD
 from tela_final import tela_game_over
+from easter_egg import EasterEggAlface
 
 # ==========================================
 # CONFIGURAÇÕES GERAIS
@@ -36,7 +37,6 @@ PASTA_MENU = os.path.join(
 # CONFIGURAÇÕES GERAIS
 # ==========================================
 
-<<<<<<< HEAD
 # ==========================================
 # TELA INICIAL
 # ==========================================
@@ -44,32 +44,6 @@ PASTA_MENU = os.path.join(
 class Fundo:
 
 
-=======
-LARGURA = 800
-ALTURA = 500
-
-FPS = 60
-
-BASE_PATH = os.path.dirname(
-    os.path.abspath(__file__)
-)
-
-# Imagens da tela inicial
-PASTA_MENU = os.path.join(
-    BASE_PATH,
-    "Tela_Inicial"
-)
-
-
-
-# ==========================================
-# TELA INICIAL
-# ==========================================
-
-class Fundo:
-    """Fundo da tela inicial, rolando para a esquerda em loop."""
-
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
     def __init__(self, bg_path):
 
         self.bg = pygame.image.load(
@@ -109,10 +83,6 @@ class Fundo:
 
 
 class Botao:
-<<<<<<< HEAD
-=======
-    """Botão da tela inicial feito a partir de um sprite."""
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
 
     def __init__(self, x, y, largura, altura, sprite_path):
 
@@ -150,15 +120,6 @@ class Botao:
 
 
 def tela_inicial(TELA, clock):
-<<<<<<< HEAD
-=======
-    """
-    Mostra o menu inicial.
-
-    Retorna True se o jogador clicou em "Jogar"
-    e False se clicou em "Sair" ou fechou a janela.
-    """
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
 
     titulo_img = pygame.image.load(
         os.path.join(PASTA_MENU, "titulo.png")
@@ -254,13 +215,6 @@ def iniciar_jogo(TELA, clock):
     hoshigo = Hoshigo(100, 250)
     carlo = Carlo(180, 250)
 
-<<<<<<< HEAD
-=======
-    # Co-op: Hoshigo (WASD + E/F) e Carlo (setas + K/L)
-    hoshigo = Hoshigo(100, 250)
-    carlo = Carlo(180, 250)
-
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
     jogadores = [hoshigo, carlo]
 
 
@@ -280,17 +234,9 @@ def iniciar_jogo(TELA, clock):
         carlo: Cozinha()
     }
 
-<<<<<<< HEAD
-=======
-
-    # Cada jogador carrega o seu próprio prato
-    cozinhas = {
-        hoshigo: Cozinha(),
-        carlo: Cozinha()
-    }
-
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
     hud = HUD()
+
+    easter_egg = EasterEggAlface()
 
 
 
@@ -325,10 +271,6 @@ def iniciar_jogo(TELA, clock):
         # EVENTOS
         # ======================================
 
-<<<<<<< HEAD
-=======
-        # Teclas de ação pressionadas neste quadro (cada jogador tem as suas)
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
         pegou = set()
 
         entregou = set()
@@ -364,10 +306,6 @@ def iniciar_jogo(TELA, clock):
                 jogador
             )
 
-<<<<<<< HEAD
-=======
-            # Sprite com prato enquanto houver ingrediente no prato DESTE jogador
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
             jogador.com_prato = len(cozinhas[jogador].mostrar_prato()) > 0
 
 
@@ -385,6 +323,8 @@ def iniciar_jogo(TELA, clock):
         # ======================================
 
         tempo -= 1 / FPS
+
+        easter_egg.atualizar(1 / FPS)
 
 
         if tempo < 0:
@@ -420,6 +360,9 @@ def iniciar_jogo(TELA, clock):
             ).upper()
 
             for nome, objeto in ingredientes:
+
+                if easter_egg.ativo:
+                    nome = "Alface"
 
                 if jogador.rect.colliderect(
                     objeto
@@ -469,6 +412,16 @@ def iniciar_jogo(TELA, clock):
 
                         alien.reagir()
 
+                        # Easter egg: 3 pedidos corretos em < 30s
+                        if easter_egg.registrar_entrega(300 - tempo):
+
+                            mapa.modo_alface = True
+
+                            pedido.ativar_alface()
+
+                            for c in cozinhas.values():
+                                c.ativar_alface()
+
                         print(
                             f"Pedido correto! ({jogador.nome})"
                         )
@@ -499,10 +452,6 @@ def iniciar_jogo(TELA, clock):
         )
 
 
-<<<<<<< HEAD
-=======
-        # Quem está mais abaixo na tela é desenhado por cima
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
         for jogador in sorted(
             jogadores,
             key=lambda j: j.rect.bottom
@@ -550,10 +499,11 @@ def iniciar_jogo(TELA, clock):
             )
 
 
+        easter_egg.desenhar_aviso(TELA, hud.titulo)
+
         pygame.display.flip()
 
 
-<<<<<<< HEAD
         # ======================================
         # FIM DE JOGO (tempo esgotado)
         # ======================================
@@ -565,8 +515,6 @@ def iniciar_jogo(TELA, clock):
     return None
 
 
-=======
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
 
 
 
@@ -590,7 +538,6 @@ def main():
 
     clock = pygame.time.Clock()
 
-<<<<<<< HEAD
     if tela_inicial(TELA, clock):
 
         while True:
@@ -607,13 +554,6 @@ def main():
 
             if acao != "jogar":
                 break
-=======
-
-    # Menu primeiro; o jogo só começa se clicar em "Jogar"
-    if tela_inicial(TELA, clock):
-
-        iniciar_jogo(TELA, clock)
->>>>>>> 9529cba8660a3f4472ab0a94922aaa12ad127b55
 
 
     pygame.quit()

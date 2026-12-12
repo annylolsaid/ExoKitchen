@@ -130,6 +130,24 @@ class Pedido:
 
 
     # ==================================================
+    # EASTER EGG: TUDO VIRA ALFACE
+    # ==================================================
+
+    def ativar_alface(self):
+
+        # Mantém o nome e a quantidade de ingredientes de cada prato,
+        # mas todos passam a ser feitos só de alface.
+        # (prato_atual é uma das entradas de self.pratos, então
+        # também é atualizado.)
+        for prato in self.pratos:
+
+            prato["ingredientes"] = ["Alface"] * len(
+                prato["ingredientes"]
+            )
+
+
+
+    # ==================================================
     # NOVO PEDIDO
     # ==================================================
 

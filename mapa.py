@@ -5,6 +5,9 @@ class Mapa:
 
     def __init__(self):
 
+        # Easter egg: quando True, todos os ingredientes viram alface
+        self.modo_alface = False
+
         # ==========================
         # TAMANHO DA TELA
         # ==========================
@@ -141,6 +144,18 @@ class Mapa:
     # DESENHAR MAPA
     # =====================================================
 
+    # ---- helpers do easter egg ----
+
+    def cor(self, cor_normal):
+
+        return (60, 190, 60) if self.modo_alface else cor_normal
+
+
+    def nome(self, nome_normal):
+
+        return "Alface" if self.modo_alface else nome_normal
+
+
     def desenhar(self, tela):
 
 
@@ -201,35 +216,35 @@ class Mapa:
 
         pygame.draw.rect(
             tela,
-            (255,0,0),
+            self.cor((255,0,0)),
             self.tomate
         )
 
 
         pygame.draw.rect(
             tela,
-            (255,255,0),
+            self.cor((255,255,0)),
             self.queijo
         )
 
 
         pygame.draw.rect(
             tela,
-            (120,70,30),
+            self.cor((120,70,30)),
             self.carne
         )
 
 
         pygame.draw.rect(
             tela,
-            (255,220,120),
+            self.cor((255,220,120)),
             self.pao
         )
 
 
         pygame.draw.rect(
             tela,
-            (240,240,240),
+            self.cor((240,240,240)),
             self.massa
         )
 
@@ -247,7 +262,7 @@ class Mapa:
 
         tela.blit(
             fonte.render(
-                "Tomate",
+                self.nome("Tomate"),
                 True,
                 (0,0,0)
             ),
@@ -257,7 +272,7 @@ class Mapa:
 
         tela.blit(
             fonte.render(
-                "Queijo",
+                self.nome("Queijo"),
                 True,
                 (0,0,0)
             ),
@@ -267,7 +282,7 @@ class Mapa:
 
         tela.blit(
             fonte.render(
-                "Carne",
+                self.nome("Carne"),
                 True,
                 (0,0,0)
             ),
@@ -277,7 +292,7 @@ class Mapa:
 
         tela.blit(
             fonte.render(
-                "Pao",
+                self.nome("Pao"),
                 True,
                 (0,0,0)
             ),
@@ -287,7 +302,7 @@ class Mapa:
 
         tela.blit(
             fonte.render(
-                "Massa",
+                self.nome("Massa"),
                 True,
                 (0,0,0)
             ),

@@ -16,6 +16,15 @@ class Cozinha:
 
     # ------------------------------------
 
+    def ativar_alface(self):
+
+        # Easter egg: só existe alface, inclusive no que já está no prato
+        self.ingredientes_disponiveis = ["Alface"]
+
+        self.prato = ["Alface"] * len(self.prato)
+
+    # ------------------------------------
+
     def adicionar_ingrediente(self, ingrediente):
 
         if ingrediente in self.ingredientes_disponiveis:
